@@ -434,7 +434,7 @@
   .cover .cdots { position: absolute; left: 0; top: 0; right: 0; bottom: 0; mix-blend-mode: multiply; opacity: .35;
     background-image: radial-gradient(#3a5cb0 30%, transparent 32%); background-size: .45em .45em; }
   .cover .ctitle { position: absolute; left: 1.6em; top: 2em; font-family: "Yozai", sans-serif; font-size: 1.6em; color: #fffdf8; letter-spacing: .2em; }
-  .cover .clabel { position: absolute; right: 1.6em; bottom: 2.4em; width: 9em; padding: 1em .9em .6em; background: #fffdf8;
+  .cover .clabel { position: absolute; right: 1.6em; bottom: 2.4em; width: 7em; padding: .5em .7em .4em; font-size: .85em; background: #fffdf8;
     box-shadow: .15em .2em 0 rgba(0,0,0,.1); -webkit-transform: rotate(-2deg); transform: rotate(-2deg); font-family: "Yozai", sans-serif; color: #44506e; }
   .cover .clabel .tape { left: 2.5em; top: -.5em; width: 3.5em; }
   .cover .clabel p { margin: 0; line-height: 1.7; border-bottom: 1px solid #c7d3f0; }
@@ -912,8 +912,8 @@ function renderBook() {
 
 /* ---------- 封面、扉頁、日記頁 ---------- */
 var TITLE_HTML = $("leaf").innerHTML, proIndex = 0, proBusy = false, stuckTried = false;
-var COVER_HTML = '<div class="cover"><div class="cdots"></div><div class="ctitle">diary</div>' +
-  '<div class="clabel"><span class="tape pink"></span><p class="cls"><s>1年C組</s>　2年B組</p><p class="cname">垣內 菜乃花</p></div></div>';
+var COVER_HTML = '<div class="cover"><div class="ctitle">Diary</div>' +
+  '<div class="clabel"><p class="cls"><s>1年C組</s>　2年B組</p><p class="cname">垣內 菜乃花</p></div></div>';
 function proPageHTML(k) {
   var pg = PRO_PAGES[k];
   if (pg === "cover") return COVER_HTML;
