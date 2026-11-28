@@ -15,7 +15,7 @@
     -webkit-user-select: none; user-select: none;
   }
   button { font-family: inherit; }
-  /* 台詞與內文：Maple Mono CN Thin（tools/subset_font.py）；標籤、標題與原主日記：悠哉 Yozai Medium（tools/yozai_slices.py） */
+  /* 台詞與內文：Maple Mono CN Thin（tools/subset_font.py）；標籤、標題與菜乃花的日記：悠哉 Yozai Medium（tools/yozai_slices.py） */
   @font-face {
     font-family: "Maple Thin";
     src: url("fonts/maple-mono-cn-thin.woff2") format("woff2"), url("fonts/maple-mono-cn-thin.woff") format("woff");
@@ -418,6 +418,41 @@
   .entry.diary .dent .dd { font-weight: 500; }
   .entry.diary .dent p { font-family: "Yozai", "KaoFallback", "PingFang TC", sans-serif; font-size: .85em; letter-spacing: 0; }
   #stage.landscape .dpage { font-size: .66em; }
+
+  /* ---------- 翻頁動畫、封面、黏住的頁 ---------- */
+  #popup { z-index: 30; }
+  #leaf { -webkit-transition: none; transition: none; }
+  #leaf.away { -webkit-transform: rotateY(-100deg); transform: rotateY(-100deg); opacity: 1; box-shadow: 2.5em .6em 2em rgba(0,0,0,.22); -webkit-transition: none; transition: none; }
+  #leaf.anim, #leaf.anim.away { -webkit-transition: -webkit-transform .72s cubic-bezier(.45,.05,.3,1), box-shadow .72s; transition: transform .72s cubic-bezier(.45,.05,.3,1), box-shadow .72s; }
+  #leaf:after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+    background: linear-gradient(90deg, rgba(40,40,70,0) 30%, rgba(40,40,70,.18)); -webkit-transition: opacity .72s; transition: opacity .72s; }
+  #leaf.away:after { opacity: 1; }
+  #leaf.shake { -webkit-animation: shake .45s; animation: shake .45s; }
+  @-webkit-keyframes shake { 20% { -webkit-transform: rotateY(-8deg); } 45% { -webkit-transform: rotateY(-3deg); } 70% { -webkit-transform: rotateY(-6deg); } 100% { -webkit-transform: rotateY(0); } }
+  @keyframes shake { 20% { transform: rotateY(-8deg); } 45% { transform: rotateY(-3deg); } 70% { transform: rotateY(-6deg); } 100% { transform: rotateY(0); } }
+  .cover { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 0 .8em .8em 0; overflow: hidden; background: #9db0e2; }
+  .cover .cdots { position: absolute; left: 0; top: 0; right: 0; bottom: 0; mix-blend-mode: multiply; opacity: .35;
+    background-image: radial-gradient(#3a5cb0 30%, transparent 32%); background-size: .45em .45em; }
+  .cover .ctitle { position: absolute; left: 1.6em; top: 2em; font-family: "Yozai", sans-serif; font-size: 1.6em; color: #fffdf8; letter-spacing: .2em; }
+  .cover .clabel { position: absolute; right: 1.6em; bottom: 2.4em; width: 9em; padding: 1em .9em .6em; background: #fffdf8;
+    box-shadow: .15em .2em 0 rgba(0,0,0,.1); -webkit-transform: rotate(-2deg); transform: rotate(-2deg); font-family: "Yozai", sans-serif; color: #44506e; }
+  .cover .clabel .tape { left: 2.5em; top: -.5em; width: 3.5em; }
+  .cover .clabel p { margin: 0; line-height: 1.7; border-bottom: 1px solid #c7d3f0; }
+  .cover .clabel .cls { font-size: .8em; }
+  .cover .clabel .cls s { color: #a29cab; text-decoration-color: #e2568a; -webkit-text-decoration-color: #e2568a; }
+  .cover .clabel .cname { font-size: 1.05em; letter-spacing: .1em; }
+  .stuckpage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+  .stuckpage i { position: absolute; border-radius: 46% 54% 50% 50% / 52% 44% 56% 48%; background: radial-gradient(rgba(150,170,220,.09) 58%, rgba(110,135,200,.2) 66%, rgba(150,170,220,0) 71%); }
+  .stuckpage .st1 { -webkit-transform: rotate(-12deg); transform: rotate(-12deg); }
+  .stuckpage .st3 { -webkit-transform: rotate(8deg); transform: rotate(8deg); }
+  .stuckpage .st1 { right: 1.5em; top: 3em; width: 9em; height: 7em; }
+  .stuckpage .st2 { left: 2em; top: 13em; width: 6em; height: 6em; }
+  .stuckpage .st3 { right: 3em; bottom: 6em; width: 11em; height: 8em; }
+  .stucknote { position: absolute; left: 0; right: 0; bottom: 3.5em; text-align: center; font-size: .75em; color: #8a8696; font-family: "Yozai", sans-serif; }
+  .leaf.stuckleaf { }
+  .entry.stuckblock { background: #f4f2ee; color: #8a8696; font-size: .78em; text-align: center; border-style: dashed; }
+  #stage.landscape .cover .ctitle { font-size: 1.3em; top: 1.2em; }
+  #stage.landscape .cover .clabel { bottom: 1.4em; }
   .note { background: #fde9cc; }
   .note button { background: #3a5cb0; }
   .note button.sub { color: #3a5cb0; border-color: #3a5cb0; background: #fff; }
@@ -470,7 +505,7 @@
 
   <div id="menu">
     <div class="tabs">
-      <span class="tab on" data-p="sched">日程管理</span><span class="tab" data-p="diary">原主日記</span><span class="tab" data-p="dict">用語筆記</span><span class="tab" data-p="log">考察紀錄</span><span class="tab" data-p="save">存檔</span><span class="tab" data-p="set">設定</span>
+      <span class="tab on" data-p="sched">日程管理</span><span class="tab" data-p="diary">日記</span><span class="tab" data-p="dict">用語筆記</span><span class="tab" data-p="log">考察紀錄</span><span class="tab" data-p="save">存檔</span><span class="tab" data-p="set">設定</span>
     </div>
     <button id="closeMenu">✕</button>
     <div class="book" id="book"></div>
@@ -526,21 +561,44 @@ var SCRIPT = [
 ];
 
 var DICT = {
-  "牛棚": { jp: "ブルペン", body: "投手在比賽前或比賽中練習投球的區域，捕手會在這裡接球。", memo: "原主的筆記：A 前輩常常在這裡留到最後。" },
-  "女房役": { jp: "にょうぼうやく", body: "捕手的別稱。捕手負責引導投手、配球、照顧投手的狀態，所以被比喻為「妻子」。", memo: "原主的筆記：意思是……？" },
-  "夏甲": { jp: "夏の甲子園", body: "全國高等學校棒球選手權大會，每年八月在甲子園球場舉行。", memo: "" }
+  "甲子園": { jp: "こうしえん", body: "阪神甲子園球場，位在兵庫縣西宮市。高中棒球的春季、夏季全國大賽都在這裡舉行，「去甲子園」是高中棒球員的目標。", memo: "" },
+  "夏甲": { jp: "夏の甲子園", body: "全國高等學校棒球選手權大會，每年八月在甲子園球場舉行。", memo: "" },
+  "青少棒隊": { jp: "シニア／ボーイズ", body: "國中生參加的校外硬式棒球俱樂部，和學校的棒球部是分開的。", memo: "" },
+  "王牌投手": { jp: "エース", body: "隊上最主要的先發投手，通常背號是 1 號。", memo: "" },
+  "巨人杯": { jp: "ジャイアンツカップ", body: "冠上讀賣巨人軍名號的國中硬式棒球全國大賽。", memo: "" },
+  "先發": { jp: "先発", body: "比賽一開始就上場投球的投手。", memo: "" },
+  "完投": { jp: "完投", body: "一名投手從比賽開始投到結束，中途沒有換投手。", memo: "" },
+  "投手丘": { jp: "マウンド", body: "球場中央微微隆起的土丘，投手站在上面投球。", memo: "" },
+  "接捕": { jp: "キャッチング", body: "捕手接住投手投出的球。", memo: "" },
+  "女房役": { jp: "にょうぼうやく", body: "捕手的別稱。捕手負責引導投手、配球、照顧投手的狀態，所以被比喻為「妻子」，投手則是「丈夫」（旦那）。", memo: "" },
+  "準決賽": { jp: "準決勝", body: "決賽前一輪的比賽，也就是四強之間的對戰。", memo: "" },
+  "應援": { jp: "応援", body: "在看台上為隊伍加油。學校會組織學生、吹奏樂部和啦啦隊一起到球場應援。", memo: "" },
+  "野球八嘎": { jp: "野球バカ", body: "日文口語，形容腦子裡只有棒球的人，帶一點親暱的調侃。", memo: "" },
+  "牛棚": { jp: "ブルペン", body: "投手在比賽前或比賽中練習投球的區域，捕手會在這裡接球。", memo: "" }
 };
+/* 日記裡出現的用語：文字 → 用語筆記的條目 */
+var TERM_MAP = [["青少棒隊", "青少棒隊"], ["王牌投手", "王牌投手"], ["巨人杯", "巨人杯"], ["野球八嘎", "野球八嘎"], ["投手丘", "投手丘"], ["準決賽", "準決賽"],
+  ["甲子園", "甲子園"], ["夏甲", "夏甲"], ["先發", "先發"], ["完投", "完投"], ["接捕", "接捕"], ["女房", "女房役"], ["應援", "應援"]];
+function markTerms(html) {
+  for (var i = 0; i < TERM_MAP.length; i++) {
+    var w = TERM_MAP[i][0], k = TERM_MAP[i][1], at = html.indexOf(w);
+    if (at < 0) continue;
+    var before = html.slice(0, at);
+    if (before.lastIndexOf("<") > before.lastIndexOf(">")) continue;
+    html = before + '<span class="term" data-term="' + k + '">' + w + '</span>' + html.slice(at + w.length);
+  }
+  return html;
+}
 
-/* 原主日記：穿越前就寫好的內容 */
-/* 原主日記：一年級四月～二年級四月（Joan 撰寫）。~~ ~~ 之間是劃掉的字，以 \u200e 開頭的行是符號畫 */
+/* 菜乃花的日記：一年級四月～二年級四月（Joan 撰寫）。~~ ~~ 之間是劃掉的字，以 \u200e 開頭的行是符號畫 */
 var DIARY = [
 {
 "date": "4月7日（入學式）",
 "lines": [
-"今天開始就要正式成為高中生了，感覺有點緊張、、聽說福岡文理大附是特別厲害的升學校 其實直到現在都沒有自己真的通過了的實感⋯⋯",
+"今天開始就要正式成為高中生了，感覺有點緊張、、聽說福岡文理大附是特別厲害的升學校 其實直到現在都沒有自己真的考上了的實感⋯⋯",
 "為了慶祝升學，我去買了新的日記本！今天開始就用這本寫日記了！",
 "還有 學校的女子制服也是學蘭，超帥的 有種漫畫一樣的感覺ww",
-"希望學校裏千萬別都是冷淡的學霸⋯⋯能順利交到好朋友就好了"
+"希望學校裡千萬別都是冷淡的學霸⋯⋯能順利交到好朋友就好了"
 ]
 },
 {
@@ -555,15 +613,15 @@ var DIARY = [
 "date": "4月15日",
 "lines": [
 "提交了管弦樂部的入部申請，還是繼續學法國號QQ被前輩問到才發現自己都快學到六年了",
-"旁邊的那個男生叫新谷，現在發現他是真的很笨了⋯⋯成績超差的 不過打棒球好像很厲害，據說國中就打進巨人杯了。那種人高中畢業之後應該就會去打職棒吧，感覺還是我的人生比較需要擔心orz"
+"旁邊的那個男生叫新谷，現在發現他是真的很笨了⋯⋯成績好差 不過打棒球好像很厲害，據說國中就打進巨人杯了。那種人高中畢業之後應該就會去打職棒吧，感覺還是我的人生比較需要擔心orz"
 ]
 },
 {
 "date": "4月23日",
 "lines": [
 "午休去圖書室還書的時候 發現隔壁班的女生（叫千夏）居然要借《異邦騎士》！！而且主動和我搭話了ww好開心",
-"不過跟她聊過之後才發現她其實是推理迷（⋯⋯）但是不好意思告訴她我其實是為了御手洗和石岡才看的 就糊弄過去了",
-"千夏感覺真的是重度推理迷，感覺什麼詭計都記得清清楚楚 不過她好像有點中二病⋯⋯說想當偵探什麼的"
+"不過跟她聊過之後才發現她其實是推理迷（⋯⋯）有點不好意思告訴她我其實是為了御手洗和石岡才看的 就糊弄過去了",
+"千夏真的是重度推理迷，感覺她什麼詭計都能記得清清楚楚 不過好像有點中二病⋯⋯總是說想當偵探什麼的（？"
 ]
 },
 {
@@ -572,14 +630,14 @@ var DIARY = [
 "班上的女生在討論最近超紅的偶像團體，還問我推誰 其實我根本就不是單推啊！！要拆開我CP單獨說其中一個的名字的話總感覺很偏心",
 "但不敢真的告訴她們我在萌nmmn所以就說了其他成員的名字（）",
 "",
-"以及 因為ff的安利，最近開始看棒球了 雖然之前爸爸媽媽也會帶我一起去看，但感覺一點意思也沒有，所以只是一直在吃小吃而已",
-"感覺棒球其實還滿有意思的"
+"以及 因為FF的安利，最近開始看棒球了 雖然之前爸爸媽媽也會帶我一起去看，但對比賽不感興趣，所以只是一直在吃小吃而已",
+"實際看過之後感覺棒球也還滿有意思的"
 ]
 },
 {
 "date": "6月20日",
 "lines": [
-"棒球部的三﨑前輩在走廊上發夏甲的傳單，整條走廊上全都是人⋯⋯前輩能力超級強，臉又好看，真的棒球部全部都是完美超人嗎",
+"棒球部的三﨑前輩在走廊上發夏甲的傳單，整條走廊上全都是人⋯⋯前輩能力超級強，臉又好看，說是學校最受歡迎的女生也不為過吧？真的棒球部全部都是完美超人嗎",
 "~~好奇我們學校的棒球部有沒有素材~~",
 "這麼說是不是不太好wwww被腐入侵大腦"
 ]
@@ -588,7 +646,7 @@ var DIARY = [
 "date": "7月18日",
 "lines": [
 "期末考的成績單發下來了，居然有進前一百d(￣ ￣)好開心",
-"爸爸媽媽看到的時候也還蠻高興的！暑假有好多想幹的事 感覺可能會比較好說話了ww"
+"爸爸媽媽看到的時候也蠻高興的！暑假有好多想幹的事 應該會比較好說服他們了ww"
 ]
 },
 {
@@ -601,7 +659,7 @@ var DIARY = [
 "date": "8月11日",
 "lines": [
 "超級熱！超級熱！！今天不會離開酒店了 感覺應援團所有人加起來至少喝了十箱水",
-"昨天先發的居然是新谷同學，而且他還完投了，嚇我一跳 原來他打棒球有這麼厲害啊",
+"昨天先發的是新谷同學，而且還完投了，嚇我一跳 原來他打棒球有這麼厲害啊",
 "在投手丘上看起來居然很帥 明明平時根本野球八嘎⋯⋯",
 "採訪的時候記者問那個新谷同學有沒有話想對捕手說，他居然說什麼「希望前輩好好休息」，~~呵護女房的旦那様⋯⋯~~",
 "感覺這麼講同學 有點不太好、、orz"
@@ -617,7 +675,7 @@ var DIARY = [
 {
 "date": "10月26日（文化祭）",
 "lines": [
-"今天是文化祭！管弦樂部的演出結束之後千夏來找我了 說什麼法國號的聲音好像有人躲在牆後面吹，還說可以當作推理小說的詭計用ww"
+"今天是文化祭！管弦樂部的演出結束之後千夏來找我了，說什麼法國號的聲音好像有人躲在牆後面吹，還說可以當作推理小說的詭計用ww"
 ]
 },
 {
@@ -636,8 +694,8 @@ var DIARY = [
 {
 "date": "3月19日",
 "lines": [
-"二年級的分班表貼出來了 剛好和千夏也在 B 班！太好了ww",
-"真的很開心 今天放學之後和千夏一起去吃W當勞了"
+"二年級的分班表貼出來了，剛好和千夏都在 B 班！太好了ww",
+"真的很開心 今天放學之後和千夏一起去吃W當勞了 嘿嘿"
 ]
 },
 {
@@ -650,19 +708,19 @@ var DIARY = [
 "date": "4月1日（新學期）",
 "lines": [
 "座位排好了，左邊是千夏，右邊還是棒球部的新谷同學 巧合嗎ww",
-"話說新谷同學一整天都心不在焉的樣子，還有空就拿出手機看消息。放學鐘一響他就衝出教室了⋯⋯有這麼喜歡棒球嗎 還是說( ｰ̀ωｰ́ )"
+"話說新谷同學一整天都心不在焉的樣子，而且一有空就拿出手機看消息。放學鐘一響他就衝出教室了⋯⋯有這麼喜歡棒球嗎 還是說 有其他原因呢 ( ｰ̀ωｰ́ )"
 ]
 },
 {
 "date": "4月2日",
 "lines": [
 "午休的時候，新谷同學跑去三年級的教室，還在走廊上大喊大叫的⋯⋯",
-"聽說是去找棒球部的捕手，朝田前輩。就是去年採訪的時候給新谷接捕的捕手。",
-"朝田前輩有點鹽系男子的感覺啊 那個什麼 好像還挺萌的⋯⋯"
+"聽說是去找棒球部的捕手，朝田前輩 就是去年夏甲的時候給新谷接捕的那個捕手",
+"朝田前輩有點鹽系男子的感覺 那個什麼 棒球部的前後輩 感覺好像挺萌的⋯⋯"
 ]
 }
 ];
-var PRO_PAGES = ["title", [0, 1], [2, 3], [4], [5, 6], [7, 8], [9, 10], [11], [12, 13], [14, 15], "end"];
+var PRO_PAGES = ["cover", "title", [0, 1], [2, 3], [4], [5, 6], [7, 8], [9, 10], [11], [12, 13], [14, 15], "blank", "stuck"];
 function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function diaryEntryHTML(e) {
   var out = '<div class="dent"><div class="dd">' + e.date + '</div>', art = [];
@@ -671,7 +729,7 @@ function diaryEntryHTML(e) {
     if (l.charAt(0) === "\u200e") { art.push(esc(l.slice(1))); continue; }
     if (art.length) { out += '<pre class="aa">' + art.join("\n") + '</pre>'; art = []; }
     if (!l.trim()) { out += '<div class="sp"></div>'; continue; }
-    out += '<p>' + esc(l).replace(/~~(.+?)~~/g, '<s>$1</s>') + '</p>';
+    out += '<p>' + markTerms(esc(l).replace(/~~(.+?)~~/g, '<s>$1</s>')) + '</p>';
   }
   if (art.length) out += '<pre class="aa">' + art.join("\n") + '</pre>';
   return out + '</div>';
@@ -810,8 +868,9 @@ function renderBook() {
     }
     html += '</table><p style="color:#aaa;font-size:.75em">社團活動每週固定，休部日（週三、週日）可以自由安排打工、圍觀練習或回家。（示意畫面）</p>';
   } else if (t === "diary") {
-    html += '<h3><span class="big">原主日記</span><span class="sub">一年級四月開始的日記</span></h3>';
+    html += '<h3><span class="big">菜乃花的日記</span><span class="sub">一年級四月開始的日記</span></h3>';
     for (i = 0; i < DIARY.length; i++) html += '<div class="entry diary"><span class="tape pink"></span>' + diaryEntryHTML(DIARY[i]) + '</div>';
+    html += '<div class="entry stuckblock">後面的幾頁被雨水黏在一起了，翻不開。</div>';
   } else if (t === "dict") {
     html += '<h3><span class="big">用語筆記</span><span class="sub">棒球相關的用語</span></h3>';
     for (var k in DICT) {
@@ -851,42 +910,79 @@ function renderBook() {
 }
 
 
-/* ---------- 扉頁 ---------- */
-function showPrologue() {
-  var leaf = $("leaf"); leaf.className = "leaf"; proIndex = 0; leaf.innerHTML = TITLE_HTML;
-  $("prologue").className = "show";
-}
-var TITLE_HTML = $("leaf").innerHTML, proIndex = 0, proBusy = false;
+/* ---------- 封面、扉頁、日記頁 ---------- */
+var TITLE_HTML = $("leaf").innerHTML, proIndex = 0, proBusy = false, stuckTried = false;
+var COVER_HTML = '<div class="cover"><div class="cdots"></div><div class="ctitle">diary</div>' +
+  '<div class="clabel"><span class="tape pink"></span><p class="cls"><s>1年C組</s>　2年B組</p><p class="cname">垣內 菜乃花</p></div></div>';
 function proPageHTML(k) {
   var pg = PRO_PAGES[k];
+  if (pg === "cover") return COVER_HTML;
   if (pg === "title") return TITLE_HTML;
-  if (pg === "end") return '<div class="dpage end"><span class="drop drop1"></span><p>（以下空白）</p></div>';
-  var h = '<div class="dpage"><span class="drop drop1"></span>';
+  var drop = '<span class="drop drop1"></span>';
+  if (pg === "blank") return drop;
+  if (pg === "stuck") return drop + '<div class="stuckpage"><i class="st1"></i><i class="st2"></i><i class="st3"></i><p class="stucknote" id="stucknote"></p></div>';
+  var h = drop + '<div class="dpage">';
   for (var j = 0; j < pg.length; j++) h += diaryEntryHTML(DIARY[pg[j]]);
   return h + '</div>';
+}
+function showPrologue() {
+  proIndex = 0; stuckTried = false; proBusy = false;
+  var leaf = $("leaf"); leaf.className = "leaf"; leaf.innerHTML = proPageHTML(0); $("stackleaf").innerHTML = "";
+  $("prologue").className = "show";
+}
+function finishPrologue() {
+  proBusy = true;
+  $("stackleaf").innerHTML = "";
+  $("leaf").className = "leaf anim away";
+  setTimeout(function () { $("prologue").className = "show fade"; }, 450);
+  setTimeout(function () { $("prologue").className = ""; state.prologueSeen = true; proBusy = false; autoSave(); }, 850);
 }
 function turnPrologue() {
   if (proBusy) return;
   var leaf = $("leaf");
-  if (proIndex >= PRO_PAGES.length - 1) {
-    proBusy = true;
-    leaf.className = "leaf away";
-    setTimeout(function () { $("prologue").className = "show fade"; }, 450);
-    setTimeout(function () { $("prologue").className = ""; state.prologueSeen = true; proBusy = false; autoSave(); }, 820);
-    return;
+  if (PRO_PAGES[proIndex] === "stuck") {
+    if (!stuckTried) {
+      stuckTried = true;
+      leaf.className = "leaf shake";
+      $("stucknote").innerHTML = "後面的幾頁被雨水黏在一起了，翻不開。";
+      setTimeout(function () { leaf.className = "leaf"; }, 500);
+      return;
+    }
+    finishPrologue(); return;
   }
   proBusy = true;
   $("stackleaf").innerHTML = proPageHTML(proIndex + 1);
-  leaf.className = "leaf away";
+  leaf.className = "leaf anim away";
   setTimeout(function () {
     proIndex++;
+    leaf.className = "leaf";
     leaf.innerHTML = proPageHTML(proIndex);
+    $("stackleaf").innerHTML = "";
+    proBusy = false;
+  }, 720);
+}
+function turnPrologueBack() {
+  if (proBusy || proIndex === 0) return;
+  proBusy = true;
+  var leaf = $("leaf");
+  $("stackleaf").innerHTML = proPageHTML(proIndex);
+  leaf.innerHTML = proPageHTML(proIndex - 1);
+  leaf.className = "leaf away";
+  void leaf.offsetWidth;
+  leaf.className = "leaf anim";
+  setTimeout(function () {
+    proIndex--;
     leaf.className = "leaf";
     $("stackleaf").innerHTML = "";
     proBusy = false;
-  }, 620);
+  }, 720);
 }
-$("prologue").addEventListener("click", function (e) { e.stopPropagation(); turnPrologue(); });
+$("prologue").addEventListener("click", function (e) {
+  e.stopPropagation();
+  var el = e.target;
+  if (el.className === "term") { showTerm(el.getAttribute("data-term")); return; }
+  turnPrologue();
+});
 /* ---------- 左右划動 ---------- */
 function onSwipe(el, fn) {
   var sx = 0, sy = 0, moved = false;
@@ -896,7 +992,7 @@ function onSwipe(el, fn) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { fn(dx < 0 ? 1 : -1); e.preventDefault(); }
   });
 }
-onSwipe($("prologue"), function (dir) { if (dir > 0) turnPrologue(); });
+onSwipe($("prologue"), function (dir) { if (dir > 0) turnPrologue(); else turnPrologueBack(); });
 var TAB_ORDER = ["sched", "diary", "dict", "log", "save", "set"];
 onSwipe($("book"), function (dir) {
   var k = TAB_ORDER.indexOf(state.tab) + dir;
@@ -984,6 +1080,7 @@ $("closeMenu").addEventListener("click", function () { $("menu").className = "";
 $("menu").addEventListener("click", function (e) {
   var el = e.target;
   if (el === this) { this.className = ""; return; }
+  if (el.className === "term") { showTerm(el.getAttribute("data-term")); return; }
   if (el.getAttribute("data-p") && el.getAttribute("data-p") !== state.tab) { state.tab = el.getAttribute("data-p"); renderBook(); var pg = document.querySelector("#book .page"); if (pg) pg.className = "page turn"; }
   if (el.getAttribute("data-o")) { state.orient = el.getAttribute("data-o"); layout(); renderBook(); autoSave(); }
   if (el.getAttribute("data-reset")) { state.unlocked = {}; state.log = []; restart(); }
