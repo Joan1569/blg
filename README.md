@@ -8,3 +8,4 @@
 - `tools/subset_font.py`、`tools/yozai_slices.py`：劇本改動以後，用這兩個重新產生字型
 
 本機預覽時，請把整個資料夾一起下載，字型才會正確顯示。
+- `img/stain1～4.png`：黏住的日記頁上的水漬，由 `tools/make_stains.py` 產生（需要 numpy、scipy），可以改種子重新產生不同的形狀

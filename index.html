@@ -454,6 +454,13 @@
   #stage.landscape .cover .ctitle { font-size: 1.3em; top: 1.2em; }
   #stage.landscape .cover .clabel { bottom: 1.4em; }
   .srcnote { font-size: .68em !important; color: #9a98a6; margin-top: 1em !important; }
+
+  /* 水漬：tools/make_stains.py 產生的四張圖 */
+  .stuckpage i { background: none no-repeat center / contain !important; border-radius: 0 !important; opacity: .9; }
+  .stuckpage .st1 { background-image: url("img/stain1.png") !important; right: -.5em; top: 1.6em; width: 13em; height: 6.5em; -webkit-transform: rotate(-8deg); transform: rotate(-8deg); }
+  .stuckpage .st2 { background-image: url("img/stain2.png") !important; left: .4em; top: 11em; width: 9em; height: 5em; -webkit-transform: rotate(14deg); transform: rotate(14deg); }
+  .stuckpage .st3 { background-image: url("img/stain3.png") !important; right: .6em; bottom: 7em; width: 12em; height: 7em; -webkit-transform: rotate(-4deg); transform: rotate(-4deg); }
+  .stuckpage .st4 { background-image: url("img/stain4.png") !important; left: 1.4em; bottom: 2.6em; width: 7em; height: 4em; opacity: .7; -webkit-transform: rotate(170deg); transform: rotate(170deg); }
   .note { background: #fde9cc; }
   .note button { background: #3a5cb0; }
   .note button.sub { color: #3a5cb0; border-color: #3a5cb0; background: #fff; }
@@ -920,7 +927,7 @@ function proPageHTML(k) {
   if (pg === "title") return TITLE_HTML;
   var drop = '<span class="drop drop1"></span>';
   if (pg === "blank") return drop;
-  if (pg === "stuck") return drop + '<div class="stuckpage"><i class="st1"></i><i class="st2"></i><i class="st3"></i><p class="stucknote" id="stucknote"></p></div>';
+  if (pg === "stuck") return drop + '<div class="stuckpage"><i class="st1"></i><i class="st2"></i><i class="st3"></i><i class="st4"></i><p class="stucknote" id="stucknote"></p></div>';
   var h = drop + '<div class="dpage">';
   for (var j = 0; j < pg.length; j++) h += diaryEntryHTML(DIARY[pg[j]]);
   return h + '</div>';
