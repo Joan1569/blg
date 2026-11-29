@@ -453,6 +453,7 @@
   .entry.stuckblock { background: #f4f2ee; color: #8a8696; font-size: .78em; text-align: center; border-style: dashed; }
   #stage.landscape .cover .ctitle { font-size: 1.3em; top: 1.2em; }
   #stage.landscape .cover .clabel { bottom: 1.4em; }
+  .srcnote { font-size: .68em !important; color: #9a98a6; margin-top: 1em !important; }
   .note { background: #fde9cc; }
   .note button { background: #3a5cb0; }
   .note button.sub { color: #3a5cb0; border-color: #3a5cb0; background: #fff; }
@@ -561,23 +562,22 @@ var SCRIPT = [
 ];
 
 var DICT = {
-  "甲子園": { jp: "こうしえん", body: "阪神甲子園球場，位在兵庫縣西宮市。高中棒球的春季、夏季全國大賽都在這裡舉行，「去甲子園」是高中棒球員的目標。", memo: "" },
-  "夏甲": { jp: "夏の甲子園", body: "全國高等學校棒球選手權大會，每年八月在甲子園球場舉行。", memo: "" },
-  "青少棒隊": { jp: "シニア／ボーイズ", body: "國中生參加的校外硬式棒球俱樂部，和學校的棒球部是分開的。", memo: "" },
-  "王牌投手": { jp: "エース", body: "隊上最主要的先發投手，通常背號是 1 號。", memo: "" },
-  "巨人杯": { jp: "ジャイアンツカップ", body: "冠上讀賣巨人軍名號的國中硬式棒球全國大賽。", memo: "" },
-  "先發": { jp: "先発", body: "比賽一開始就上場投球的投手。", memo: "" },
-  "完投": { jp: "完投", body: "一名投手從比賽開始投到結束，中途沒有換投手。", memo: "" },
-  "投手丘": { jp: "マウンド", body: "球場中央微微隆起的土丘，投手站在上面投球。", memo: "" },
+  "甲子園": { jp: "こうしえん", body: "阪神甲子園球場是位於兵庫縣西宮市的知名棒球場。甲子園是日本每年春、夏兩季舉辦全國高中棒球聯賽時的指定球場，因此廣為人知。\n因長期受到全國高中棒球聯賽宣傳的影響，「甲子園」三個字幾乎已成為日本高中棒球的代名詞，也是無數高校球児們心目中的聖地。", memo: "" },
+  "夏甲": { jp: "夏の甲子園", body: "全國高等學校棒球錦標賽（全国高等学校野球選手権大会），是日本的全國高中棒球聯賽之一，俗稱「夏季大會」（夏の大会）或「夏季甲子園」（夏の甲子園）。", memo: "" },
+  "青少棒隊": { jp: "シニア／ボーイズ", body: "主要指由13至15歲的青少年組成的棒球隊。\n一般為硬式棒球俱樂部，和學校的棒球部不同，是獨立運營的。", memo: "" },
+  "王牌投手": { jp: "エース", body: "最主要的先發投手，也是隊伍的中心。常擔任關鍵戰役主力，耐投且具壓制力。\n高中棒球的王牌背號通常是1號。", memo: "" },
+  "巨人杯": { jp: "ジャイアンツカップ", body: "全稱「全日本中學棒球錦標賽巨人杯」（全日本中学野球選手権大会ジャイアンツカップ）。\n是冠以職棒球團讀賣巨人軍名號的國中硬式棒球全國大賽，也是決定日本初中硬式棒球全國總冠軍的頂級賽事。", memo: "" },
+  "先發": { jp: "先発", body: "先發投手的簡稱，指在棒球比賽中第一位上場並投滿5局以上的投手，通常負擔較多局數以及球隊的勝敗責任。", memo: "" },
+  "完投": { jp: "完投", body: "是指該投手於比賽中，從第一局開始投球到比賽結束都沒有換其他投手上場投球。", memo: "" },
+  "投手丘": { jp: "マウンド", body: "指棒球比賽中投手投球的區域。因為投球區域有一比運動場其他地方更高的土堆，故稱為「丘」。", memo: "" },
   "接捕": { jp: "キャッチング", body: "捕手接住投手投出的球。", memo: "" },
-  "女房役": { jp: "にょうぼうやく", body: "捕手的別稱。捕手負責引導投手、配球、照顧投手的狀態，所以被比喻為「妻子」，投手則是「丈夫」（旦那）。", memo: "" },
-  "準決賽": { jp: "準決勝", body: "決賽前一輪的比賽，也就是四強之間的對戰。", memo: "" },
-  "應援": { jp: "応援", body: "在看台上為隊伍加油。學校會組織學生、吹奏樂部和啦啦隊一起到球場應援。", memo: "" },
-  "野球八嘎": { jp: "野球バカ", body: "日文口語，形容腦子裡只有棒球的人，帶一點親暱的調侃。", memo: "" },
-  "牛棚": { jp: "ブルペン", body: "投手在比賽前或比賽中練習投球的區域，捕手會在這裡接球。", memo: "" }
+  "女房役": { jp: "にょうぼうやく", body: "舊時用於稱呼輔佐、支援中心人物的角色，後演化為捕手的別稱。由於捕手負責觀察投手狀態、引導投手、配球、戰術指揮等等，所以被喻為「女房役」。相對地，投手有時會被戲稱為「旦那様」（丈夫）。", memo: "" },
+  "應援": { jp: "応援", body: "比賽時，觀眾透過加油歌、口號、樂器演奏、拍手及集體喊聲，為場上的球員提供支持的一種方式。甲子園的應援團通常由學校的吹奏樂部、啦啦隊部及到場的學生、校友共同組成。", memo: "" },
+  "野球八嘎": { jp: "野球バカ", body: "日文口語，意為棒球笨蛋。形容腦子裡只有棒球、甚至隊其他事情一竅不通的人，帶一點親暱的調侃。", memo: "" },
+  "牛棚": { jp: "ブルペン", body: "位於球場邊緣，是投手上場前與捕手搭檔練投暖身的區域。", memo: "" }
 };
 /* 日記裡出現的用語：文字 → 用語筆記的條目 */
-var TERM_MAP = [["青少棒隊", "青少棒隊"], ["王牌投手", "王牌投手"], ["巨人杯", "巨人杯"], ["野球八嘎", "野球八嘎"], ["投手丘", "投手丘"], ["準決賽", "準決賽"],
+var TERM_MAP = [["青少棒隊", "青少棒隊"], ["王牌投手", "王牌投手"], ["巨人杯", "巨人杯"], ["野球八嘎", "野球八嘎"], ["投手丘", "投手丘"],
   ["甲子園", "甲子園"], ["夏甲", "夏甲"], ["先發", "先發"], ["完投", "完投"], ["接捕", "接捕"], ["女房", "女房役"], ["應援", "應援"]];
 function markTerms(html) {
   for (var i = 0; i < TERM_MAP.length; i++) {
@@ -843,8 +843,7 @@ function showTerm(term) {
   var isNew = !state.unlocked[term];
   state.unlocked[term] = true;
   showNote(term + '<span style="font-size:.7em;color:#888;margin-left:.4em;font-weight:normal">' + d.jp + '</span>',
-    '<p>' + d.body + '</p>' + (d.memo ? '<p style="color:#b0466a;font-size:.8em">' + d.memo + '</p>' : '') +
-    (isNew ? '<p style="font-size:.75em;color:#2f55a4">✎ 已記錄到用語筆記</p>' : ''),
+    '<p>' + d.body.replace(/\n/g, '<br>') + '</p>' + (d.memo ? '<p style="color:#b0466a;font-size:.8em">' + d.memo + '</p>' : ''),
     '<button onclick="closePopup()">知道了</button>');
 }
 
@@ -874,9 +873,10 @@ function renderBook() {
   } else if (t === "dict") {
     html += '<h3><span class="big">用語筆記</span><span class="sub">棒球相關的用語</span></h3>';
     for (var k in DICT) {
-      if (state.unlocked[k]) html += '<div class="entry"><span class="ttl">' + k + '</span><span class="jp">' + DICT[k].jp + '</span><p>' + DICT[k].body + '</p>' + (DICT[k].memo ? '<div class="memo">' + DICT[k].memo + '</div>' : '') + '</div>';
+      if (state.unlocked[k]) html += '<div class="entry"><span class="ttl">' + k + '</span><span class="jp">' + DICT[k].jp + '</span><p>' + DICT[k].body.replace(/\n/g, '<br>') + '</p>' + (DICT[k].memo ? '<div class="memo">' + DICT[k].memo + '</div>' : '') + '</div>';
       else html += '<div class="entry locked">？？？　<span style="font-size:.75em">（尚未記錄）</span></div>';
     }
+    html += '<p class="srcnote">部分解釋參考自維基百科（Wikipedia），依 CC BY-SA 4.0 授權使用。</p>';
   } else if (t === "log") {
     html += '<h3><span class="big">考察紀錄</span><span class="sub">由關鍵詞推導出的事件</span></h3>';
     if (!state.log.length) html += '<p style="color:#aaa">還沒有任何紀錄。</p>';
