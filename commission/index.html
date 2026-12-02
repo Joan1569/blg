@@ -57,14 +57,16 @@ body{ /* 纸张颗粒 */
 .spot:hover,.spot.on{background:var(--green);color:#f4efe6;border-color:var(--green-d);transform:scale(1.1)}
 .lens{position:absolute;width:clamp(130px,15vw,190px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%);border-radius:50%;
   border:1.5px solid var(--ink);box-shadow:0 0 0 5px rgba(235,227,213,.9),0 0 0 6px var(--green-d),0 14px 30px rgba(58,44,36,.25);
-  background-color:var(--paper);background-repeat:no-repeat;cursor:grab;z-index:4;transition:left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1)}
-.lens.drag{transition:none;cursor:grabbing}
+  background-color:var(--paper);background-repeat:no-repeat;pointer-events:none;z-index:4;transition:left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1)}
+.lens.drag{transition:none}
 .lens::before{content:"";position:absolute;inset:0;border-radius:50%;
   background:linear-gradient(var(--line-l),var(--line-l)) center/1px 100% no-repeat,linear-gradient(var(--line-l),var(--line-l)) center/100% 1px no-repeat,
   radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),transparent 40%)}
-.lens::after{ /* 镜柄 */
-  content:"";position:absolute;left:86%;top:86%;width:16px;height:76px;border-radius:3px;background:var(--brown);border:1.5px solid var(--ink);
-  transform-origin:50% 0;transform:rotate(-45deg) translate(-50%,6px)}
+.lens .handle{position:absolute;left:86%;top:86%;width:16px;height:80px;border-radius:3px;background:var(--brown);border:1.5px solid var(--ink);
+  transform-origin:50% 0;transform:rotate(-45deg) translate(-50%,6px);pointer-events:auto;cursor:grab;touch-action:none}
+.lens .handle::before{content:"";position:absolute;inset:-14px -16px;} /* 扩大触控范围 */
+.lens .handle::after{content:"";position:absolute;left:3px;right:3px;top:26px;bottom:26px;border-top:1px solid rgba(58,44,36,.5);border-bottom:1px solid rgba(58,44,36,.5)}
+.lens.drag .handle{cursor:grabbing}
 .lens .tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:italic 13px var(--latin);color:var(--green-d)}
 
 /* 右栏：资料 */
@@ -214,8 +216,7 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
 
 <section class="cover" id="top">
   <div class="top">
-    <div class="stamp"><div class="latin">Case File</div><div>角色资料 · 约稿参考</div></div>
-    <div class="stamp" style="text-align:right"><div class="latin">No. 01 — 02</div><div>福冈文理大附 · 二年级</div></div>
+    <div class="stamp"><div class="latin">Case File</div></div>
   </div>
   <div class="stage">
     <svg class="orbits" aria-hidden="true"></svg>
@@ -229,7 +230,7 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
   </div>
   <div>
     <h1><span>明石千夏</span> <span>× 垣内菜乃花</span><small>Akashi Chinatsu × Kakiuchi Nanoka</small></h1>
-    <div class="sub">双人插图 · 角色设定</div>
+    <div class="sub">角色设定</div>
     <nav class="index">
       <a href="#chinatsu"><b>01</b>明石千夏</a>
       <a href="#nanoka"><b>02</b>垣内菜乃花</a>
@@ -252,7 +253,7 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
   </div>
   <div class="figure" style="aspect-ratio:702/2000">
     <img class="art" src="img/chinatsu.webp" alt="明石千夏 立绘" draggable="false">
-    <div class="lens"><span class="tag">Lens ×2.6</span></div>
+    <div class="lens"><span class="tag">Lens ×2.6</span><span class="handle" title="拖动镜柄移动放大镜"></span></div>
   </div>
   <div class="info">
     <dl class="data">
@@ -291,7 +292,7 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
   </div>
   <div class="figure" style="aspect-ratio:756/2000">
     <img class="art" src="img/nanoka.webp" alt="垣内菜乃花 立绘" draggable="false">
-    <div class="lens"><span class="tag">Lens ×2.6</span></div>
+    <div class="lens"><span class="tag">Lens ×2.6</span><span class="handle" title="拖动镜柄移动放大镜"></span></div>
   </div>
   <div class="info">
     <dl class="data">
@@ -454,18 +455,24 @@ function setupChara(id, cfg){
     sec.querySelector('.dtext').textContent = S[i].d;
     if (move) animateTo(S[i].x, S[i].y);
   }
-  let dragging = false;
-  const ratio = fig.clientHeight / fig.clientWidth || 2.8;
-  lens.addEventListener('pointerdown', e => { dragging = true; lens.setPointerCapture(e.pointerId); lens.classList.add('drag'); });
-  lens.addEventListener('pointermove', e => {
+  const handle = lens.querySelector('.handle');
+  let dragging = false, offX = 0, offY = 0;
+  handle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const L = lens.getBoundingClientRect();
+    offX = e.clientX - (L.left + L.width / 2); offY = e.clientY - (L.top + L.height / 2);
+    dragging = true; handle.setPointerCapture(e.pointerId); lens.classList.add('drag');
+  });
+  handle.addEventListener('pointermove', e => {
     if (!dragging) return;
     const r = fig.getBoundingClientRect();
-    placeLens((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+    placeLens((e.clientX - offX - r.left) / r.width * 100, (e.clientY - offY - r.top) / r.height * 100);
+    const ratio = fig.clientHeight / fig.clientWidth;
     const near = S.findIndex(s => Math.hypot(s.x - lens.dataset.x, (s.y - lens.dataset.y) * ratio) < 6);
     if (near >= 0) select(near, false);
   });
   const stop = () => { dragging = false; lens.classList.remove('drag'); };
-  lens.addEventListener('pointerup', stop); lens.addEventListener('pointercancel', stop);
+  handle.addEventListener('pointerup', stop); handle.addEventListener('pointercancel', stop);
 
   function drawDial(){
     const R = sec.getBoundingClientRect(), F = fig.getBoundingClientRect();
@@ -564,7 +571,6 @@ function drawCover(){
     node(off, -40, d * 0.9, '8.1', 'nanoka', 'start');
     node(off, 30, d * 1.18, '166', 'cm', 'start');
   }
-  node(0, -90, d * 0.62, 'Library', '图书室 · 相遇', 'start');
 }
 
 // ---------- 关系：身高标尺 ----------
