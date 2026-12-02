@@ -82,7 +82,7 @@ body{ /* 纸张颗粒 */
 .detail h3{margin:6px 0 6px;font-size:17px;letter-spacing:.14em;font-weight:600}
 .detail p{margin:0;font-size:13.5px;line-height:1.9;color:var(--brown);letter-spacing:.04em}
 .bio p{margin:0 0 14px;font-size:14px;line-height:2.05;letter-spacing:.05em;text-align:justify}
-.bio p:first-letter{font-size:1.5em;color:var(--brown)}
+.bio p:first-child:first-letter{font-size:1.5em;color:var(--brown)}
 
 /* 像素散开的装饰 */
 canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
@@ -115,10 +115,6 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
       <div class="kana">あかし ちなつ</div>
       <h2>明石千夏</h2>
       <div class="en latin">Akashi Chinatsu</div>
-      <div class="motto">
-        <div class="latin">“Born across two Detective Days.”</div>
-        <p>横跨了两个侦探纪念日<br>出生的天选侦探。</p>
-      </div>
     </div>
   </div>
 
@@ -156,11 +152,12 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
 <script>
 // 立绘上的标注点：x、y 为立绘宽高的百分比
 const SPOTS = [
-  {x:34, y:7,  t:'白色发束', d:'头顶的一缕白发。（待确认）'},
+  {x:34, y:7,  t:'白发', d:'头顶的一缕白发，由头皮上的白斑造成。'},
   {x:31.5,y:10.5,t:'发夹', d:'两枚银色细发夹，别在刘海一侧。'},
   {x:38.5,y:15.5,t:'面部白斑', d:'白斑不对称、不均匀地分布在面部。本人不遮盖，请以立绘中的位置为准。'},
   {x:43, y:20, t:'立领制服', d:'学校的特别设定：女生的制服也是立领。'},
   {x:15, y:42, t:'随身的书', d:'夹着书签带的精装书。最喜欢本格推理，最喜欢的作家是阿加莎·克里斯蒂。'},
+  {x:25.6,y:47.3,t:'里衣袖子', d:'制服外套里面穿着白色里衣，手腕处露出一截袖子。'},
   {x:34.4,y:76.5,t:'腿部白斑', d:'小腿上也有白斑，不用长袜遮挡。'},
   {x:62, y:86, t:'鞋袜', d:'棕色系带短靴，配荷叶边短袜。'},
 ];
@@ -248,7 +245,7 @@ function drawDial(){
     return `M${cx+Math.cos(a0)*rr} ${cy+Math.sin(a0)*rr} A${rr} ${rr} 0 0 1 ${cx+Math.cos(a1)*rr} ${cy+Math.sin(a1)*rr}`; };
   add('path', {d:narrow ? arc(-62, -38, r) : arc(-142, -118, r), fill:'none', stroke:'var(--green-d)', 'stroke-width':3});
   // 散落的小圆
-  [[0.08,0.86,7,'21'],[0.9,0.12,4,'22'],[0.94,0.9,10,'1890'],[0.3,0.94,3,'4.5']].forEach(([fx,fy,rr,l]) => {
+  [[0.08,0.86,7,'21'],[0.9,0.12,4,'22'],[0.95,0.97,10,'1890'],[0.3,0.94,3,'4.5']].forEach(([fx,fy,rr,l]) => {
     add('circle', {cx:R.width*fx, cy:R.height*fy, r:rr, fill:'none', stroke:'var(--brown)'});
     add('circle', {cx:R.width*fx, cy:R.height*fy, r:1.6, fill:'var(--brown)'});
     const t = add('text', {x:R.width*fx + rr + 6, y:R.height*fy + 4, 'font-family':'var(--latin)', 'font-style':'italic', 'font-size':11, fill:'var(--brown)'}); t.textContent = l;
