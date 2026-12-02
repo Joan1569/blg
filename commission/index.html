@@ -41,7 +41,7 @@ body{ /* 纸张颗粒 */
   font-family:var(--latin);font-size:clamp(56px,8vw,112px);letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px var(--brown-l);line-height:1;opacity:.75;white-space:nowrap}
 .name{position:relative;margin-top:auto;padding-left:clamp(70px,7vw,120px)}
 .name .kana{font-size:13px;letter-spacing:.5em;color:var(--brown)}
-.name h2{margin:10px 0 6px;font-size:clamp(34px,3.6vw,52px);font-weight:600;letter-spacing:.18em}
+.name h2{white-space:nowrap;margin:10px 0 6px;font-size:clamp(34px,3.6vw,52px);font-weight:600;letter-spacing:.18em}
 .name .en{font-size:15px;color:var(--brown)}
 .motto{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);max-width:260px}
 .motto .latin{font-size:20px;color:var(--green-d);line-height:1.3}
@@ -97,17 +97,29 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
   .info{max-width:none}
   .lens{width:120px}
 }
+
+.chara{grid-template-areas:"ident fig info"}
+.chara.flip{grid-template-columns:minmax(300px,1.1fr) minmax(320px,1.25fr) minmax(220px,1fr);grid-template-areas:"info fig ident"}
+.ident{grid-area:ident}.figure{grid-area:fig}.info{grid-area:info}
+.flip .ident{text-align:right}
+.flip .ident .no{justify-content:flex-end}
+.flip .vert{left:auto;right:-6px;transform:none}
+.flip .name{padding-left:0;padding-right:clamp(70px,7vw,120px)}
+.flip .info{justify-self:end}
+.chara + .chara{border-top:1px solid var(--line-l)}
+@media (max-width:900px){
+  .chara,.chara.flip{grid-template-columns:1fr;grid-template-areas:"ident" "fig" "info"}
+  .flip .ident{text-align:left}
+  .flip .ident .no{justify-content:flex-start}
+  .flip .vert{left:-6px;right:auto;transform:rotate(180deg)}
+  .flip .name{padding-right:0;padding-left:84px}
+}
 </style>
 </head>
 <body>
 
 <section class="chara" id="chinatsu">
-  <svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" y1="560" x2="1000" y2="560" stroke="var(--line-l)"/>
-    <line x1="455" y1="0" x2="455" y2="1000" stroke="var(--line-l)" stroke-dasharray="2 6"/>
-  </svg>
-  <svg class="bg" id="dial" aria-hidden="true"></svg>
-
+  <svg class="bg dial" aria-hidden="true"></svg>
   <div class="ident">
     <div class="no"><b>01</b><span class="cap">Case File · 侦探</span></div>
     <div class="vert">Chinatsu</div>
@@ -117,12 +129,10 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
       <div class="en latin">Akashi Chinatsu</div>
     </div>
   </div>
-
-  <div class="figure" id="fig">
+  <div class="figure" style="aspect-ratio:702/2000">
     <img class="art" src="img/chinatsu.webp" alt="明石千夏 立绘" draggable="false">
-    <div class="lens" id="lens"><span class="tag">Lens ×2.6</span></div>
+    <div class="lens"><span class="tag">Lens ×2.6</span></div>
   </div>
-
   <div class="info">
     <dl class="data">
       <dt><span class="latin">Birthday</span><span>生日</span></dt><dd><span class="num">5.22</span>　柯南·道尔诞辰 · 福尔摩斯日</dd>
@@ -133,13 +143,11 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
       <dt><span class="latin">Favorite</span><span>最爱</span></dt><dd>推理小说（绝对的本格派）<br>阿加莎·克里斯蒂</dd>
       <dt><span class="latin">Note</span><span>体质</span></dt><dd>比起怕热，更怕冷</dd>
     </dl>
-
-    <div class="detail" id="detail" aria-live="polite">
-      <div class="cap">Detail <span id="dno">03</span></div>
-      <h3 id="dtitle"></h3>
-      <p id="dtext"></p>
+    <div class="detail" aria-live="polite">
+      <div class="cap">Detail <span class="dno"></span></div>
+      <h3 class="dtitle"></h3>
+      <p class="dtext"></p>
     </div>
-
     <div class="bio">
       <p>性格开朗，和谁都能交上朋友，梦想是成为私家侦探的女高中生。据本人所说，母亲在5月21日深夜开始分娩，直到5月22日才生下自己，所以自己是横跨了两个侦探纪念日的天选侦探。</p>
       <p>有点中二病，不论什么事件都想推理一番。受困于无聊的日常生活，总在期待发生令人震惊的大事件。</p>
@@ -149,130 +157,207 @@ canvas.dissolve{position:absolute;pointer-events:none;opacity:.9;z-index:0}
   </div>
 </section>
 
+<section class="chara flip" id="nanoka">
+  <svg class="bg dial" aria-hidden="true"></svg>
+  <div class="ident">
+    <div class="no"><b>02</b><span class="cap">Case File · 助手？</span></div>
+    <div class="vert">Nanoka</div>
+    <div class="name">
+      <div class="kana">かきうち なのか</div>
+      <h2>垣内菜乃花</h2>
+      <div class="en latin">Kakiuchi Nanoka</div>
+    </div>
+  </div>
+  <div class="figure" style="aspect-ratio:756/2000">
+    <img class="art" src="img/nanoka.webp" alt="垣内菜乃花 立绘" draggable="false">
+    <div class="lens"><span class="tag">Lens ×2.6</span></div>
+  </div>
+  <div class="info">
+    <dl class="data">
+      <dt><span class="latin">Birthday</span><span>生日</span></dt><dd><span class="num">8.1</span></dd>
+      <dt><span class="latin">Height</span><span>身高</span></dt><dd><span class="num">166</span> cm</dd>
+      <dt><span class="latin">School</span><span>学校</span></dt><dd>福冈文理大附 · 二年级</dd>
+      <dt><span class="latin">Club</span><span>社团</span></dt><dd>管弦乐部 · <em>圆号</em>手</dd>
+      <dt><span class="latin">Hobby</span><span>爱好</span></dt><dd>第一名：高中棒球<br>第二名：职业棒球</dd>
+      <dt><span class="latin">Wish</span><span>心愿</span></dt><dd>想当本校棒球部的经理</dd>
+      <dt><span class="latin">Note</span><span>体质</span></dt><dd>不太怕冷，也不太怕热</dd>
+    </dl>
+    <div class="detail" aria-live="polite">
+      <div class="cap">Detail <span class="dno"></span></div>
+      <h3 class="dtitle"></h3>
+      <p class="dtext"></p>
+    </div>
+    <div class="bio">
+      <p>性格温柔，稍微有点腼腆的女高中生。长相漂亮，但有点不擅长打扮。</p>
+      <p>与清新音乐少女的第一印象相反，排第一名的爱好是高中棒球，排第二名的爱好是职业棒球。因为喜欢本校的棒球部，经常对朋友们说想去当经理。</p>
+      <p>非常珍视好友千夏，但性格优柔寡断，对谁都不太愿意提起自己的事情。</p>
+    </div>
+  </div>
+</section>
+
 <script>
 // 立绘上的标注点：x、y 为立绘宽高的百分比
-const SPOTS = [
-  {x:34, y:7,  t:'白发', d:'由于白癜风的原因，刘海（画面左侧）有一缕白发。'},
-  {x:31.5,y:10.5,t:'发夹', d:'两根银色一字夹别住刘海（画面左侧）。'},
-  {x:38.5,y:15.5,t:'面部白斑', d:'白斑不均匀地分布在面部（画面左侧），请以立绘中的位置为参考🙇'},
-  {x:43, y:20, t:'立领制服', d:'学校的女子制服也是学兰。'},
-  {x:15, y:42, t:'随身的书', d:'夹着书签带的精装书。'},
-  {x:25.6,y:47.3,t:'里衣袖子', d:'制服外套里面穿着白色打底，手腕处露出一截袖子。'},
-  {x:34.4,y:76.5,t:'腿部白斑', d:'画面左侧那条腿的小腿上也有白斑。'},
-  {x:62, y:86, t:'鞋袜', d:'棕色系带短靴和荷叶边短袜。'},
-];
+const CHARAS = {
+  chinatsu: {
+    first: 2,
+    spots: [
+      {x:34, y:7,  t:'白发', d:'由于白癜风的原因，刘海（画面左侧）有一缕白发。'},
+      {x:31.5,y:10.5,t:'发夹', d:'两根银色一字夹别住刘海（画面左侧）。'},
+      {x:38.5,y:15.5,t:'面部白斑', d:'白斑不均匀地分布在面部（画面左侧），请以立绘中的位置为参考🙇'},
+      {x:43, y:20, t:'立领制服', d:'学校的女子制服也是学兰。'},
+      {x:15, y:42, t:'随身的书', d:'夹着书签带的精装书。'},
+      {x:25.6,y:47.3,t:'里衣袖子', d:'制服外套里面穿着白色打底，手腕处露出一截袖子。'},
+      {x:34.4,y:76.5,t:'腿部白斑', d:'画面左侧那条腿的小腿上也有白斑。'},
+      {x:62, y:86, t:'鞋袜', d:'棕色系带短靴和荷叶边短袜。'},
+    ],
+    labels:  [[-142,'5.21','23:59'],[-118,'5.22','00:01'],[150,'165','cm'],[205,'02','grade']],
+    labelsN: [[-62,'5.21','23:59'],[-38,'5.22','00:01']],
+    arc: [-142,-118], arcN: [-62,-38],
+    motif: 'orbit',
+    dissolve: {left:'42%'},
+  },
+  nanoka: {
+    first: 0,
+    spots: [
+      {x:42, y:13.6, t:'圆框眼镜', d:'细框圆眼镜，眼睛是灰绿色。'},
+      {x:72, y:19.5, t:'发带', d:'黄色缎带，系在双马尾上。'},
+      {x:50, y:16.5, t:'立领制服', d:'和千夏同款的女子学兰。'},
+      {x:82, y:31.6, t:'双马尾', d:'黑色长发，在耳后扎成低双马尾，发尾垂到腰间。'},
+      {x:50, y:45,  t:'百褶裙', d:'裙长比千夏短，在大腿中段。'},
+      {x:22, y:61,  t:'书包', d:'浅棕色手提书包，有两条皮带扣和金色花纹。'},
+      {x:39, y:63,  t:'兔子挂件', d:'挂在书包上的粉色兔子。'},
+      {x:68.7,y:88, t:'鞋袜', d:'白色长袜和黑色乐福鞋。'},
+    ],
+    labels:  [[-55,'8.1','birthday'],[-30,'F','horn in F'],[28,'166','cm']],
+    labelsN: [[-125,'8.1','birthday']],
+    arc: null,
+    motif: 'diamond',
+    dissolve: {left:'34%', transform:'scaleX(-1)'},
+  },
+};
 const ZOOM = 2.6;
-const fig = document.getElementById('fig'), lens = document.getElementById('lens');
-const art = fig.querySelector('img.art');
-lens.style.backgroundImage = `url(${art.getAttribute('src')})`;
+const NS = 'http://www.w3.org/2000/svg';
+const pad = i => String(i + 1).padStart(2, '0');
 
-function placeLens(px, py){ // px,py: 百分比
-  px = Math.max(0, Math.min(100, px)); py = Math.max(0, Math.min(100, py));
-  lens.style.left = px + '%'; lens.style.top = py + '%';
-  const W = fig.clientWidth, H = fig.clientHeight, L = lens.offsetWidth;
-  lens.style.backgroundSize = `${W*ZOOM}px ${H*ZOOM}px`;
-  lens.style.backgroundPosition = `${-(px/100*W*ZOOM - L/2)}px ${-(py/100*H*ZOOM - L/2)}px`;
-  lens.dataset.x = px; lens.dataset.y = py;
-}
-// 过渡动画期间同步更新背景位置
-function animateTo(px, py){
-  const sx = +lens.dataset.x || px, sy = +lens.dataset.y || py, t0 = performance.now();
-  lens.classList.add('drag');
-  (function step(t){
-    const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3);
-    placeLens(sx + (px - sx) * e, sy + (py - sy) * e);
-    if (k < 1) requestAnimationFrame(step); else lens.classList.remove('drag');
-  })(t0);
-}
-const spotEls = SPOTS.map((s, i) => {
-  const b = document.createElement('button');
-  b.className = 'spot'; b.textContent = String(i + 1).padStart(2, '0');
-  b.style.left = s.x + '%'; b.style.top = s.y + '%';
-  b.setAttribute('aria-label', s.t);
-  b.addEventListener('click', () => select(i));
-  fig.appendChild(b); return b;
-});
-function select(i, move = true){
-  const s = SPOTS[i];
-  spotEls.forEach((b, k) => b.classList.toggle('on', k === i));
-  document.getElementById('dno').textContent = String(i + 1).padStart(2, '0');
-  document.getElementById('dtitle').textContent = s.t;
-  document.getElementById('dtext').textContent = s.d;
-  if (move) animateTo(s.x, s.y);
-}
-// 拖动放大镜
-let dragging = false;
-lens.addEventListener('pointerdown', e => { dragging = true; lens.setPointerCapture(e.pointerId); lens.classList.add('drag'); });
-lens.addEventListener('pointermove', e => {
-  if (!dragging) return;
-  const r = fig.getBoundingClientRect();
-  placeLens((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
-  // 靠近标注点时显示对应说明
-  const near = SPOTS.findIndex(s => Math.hypot(s.x - lens.dataset.x, (s.y - lens.dataset.y) * 2.85) < 6);
-  if (near >= 0) select(near, false);
-});
-const stop = () => { dragging = false; lens.classList.remove('drag'); };
-lens.addEventListener('pointerup', stop); lens.addEventListener('pointercancel', stop);
+function setupChara(id, cfg){
+  const sec = document.getElementById(id);
+  const fig = sec.querySelector('.figure'), lens = sec.querySelector('.lens'), art = sec.querySelector('img.art');
+  const svg = sec.querySelector('.dial');
+  lens.style.backgroundImage = `url(${art.getAttribute('src')})`;
+  const S = cfg.spots;
 
-// 背景的刻度盘：以立绘为中心
-function drawDial(){
-  const sec = document.getElementById('chinatsu'), svg = document.getElementById('dial');
-  const R = sec.getBoundingClientRect(), F = fig.getBoundingClientRect();
-  const cx = F.left - R.left + F.width / 2, cy = F.top - R.top + F.height * 0.42;
-  const r = Math.min(F.height * 0.52, R.width * 0.46);
-  svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
-  const NS = 'http://www.w3.org/2000/svg';
-  svg.innerHTML = '';
-  const add = (tag, a) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); svg.appendChild(el); return el; };
-  add('circle', {cx, cy, r, fill:'none', stroke:'var(--line)'});
-  add('circle', {cx, cy, r:r*1.04, fill:'none', stroke:'var(--line)', 'stroke-width':6, 'stroke-dasharray':`1 ${(2*Math.PI*r*1.04/120 - 1).toFixed(2)}`});
-  add('circle', {cx, cy, r:r*0.72, fill:'none', stroke:'var(--line-l)', 'stroke-dasharray':'2 5'});
-  add('ellipse', {cx, cy:cy + r*0.15, rx:r*1.35, ry:r*0.38, fill:'none', stroke:'var(--green)', 'stroke-opacity':.55, 'stroke-dasharray':'1 4', transform:`rotate(-14 ${cx} ${cy})`});
-  // 刻度盘上的数字：5.21 → 5.22 跨越午夜
-  const narrow = R.width < 900;
-  const D = narrow ? [[-62,'5.21','23:59'],[-38,'5.22','00:01']]
-                   : [[-142,'5.21','23:59'],[-118,'5.22','00:01'],[150,'165','cm'],[205,'02','grade']];
-  D.forEach(([deg, a, b]) => {
-    const t = deg * Math.PI / 180, x = cx + Math.cos(t) * r * 1.1, y = cy + Math.sin(t) * r * 1.1;
-    add('circle', {cx:cx + Math.cos(t)*r, cy:cy + Math.sin(t)*r, r:4.5, fill:'var(--green)'});
-    const tx = add('text', {x, y, 'font-family':'var(--latin)', 'font-style':'italic', 'font-size':15, fill:'var(--ink)', 'text-anchor': Math.cos(t) < 0 ? 'end' : 'start'});
-    tx.textContent = a;
-    const t2 = add('text', {x, y:y + 15, 'font-family':'var(--latin)', 'font-size':10, 'letter-spacing':2, fill:'var(--brown)', 'text-anchor': Math.cos(t) < 0 ? 'end' : 'start'});
-    t2.textContent = b;
-  });
-  // 两个纪念日之间的弧
-  const arc = (d0, d1, rr) => { const a0 = d0*Math.PI/180, a1 = d1*Math.PI/180;
-    return `M${cx+Math.cos(a0)*rr} ${cy+Math.sin(a0)*rr} A${rr} ${rr} 0 0 1 ${cx+Math.cos(a1)*rr} ${cy+Math.sin(a1)*rr}`; };
-  add('path', {d:narrow ? arc(-62, -38, r) : arc(-142, -118, r), fill:'none', stroke:'var(--green-d)', 'stroke-width':3});
-  // 散落的小圆
-  [[0.08,0.86,7,'21'],[0.9,0.12,4,'22'],[0.95,0.97,10,'1890'],[0.3,0.94,3,'4.5']].forEach(([fx,fy,rr,l]) => {
-    add('circle', {cx:R.width*fx, cy:R.height*fy, r:rr, fill:'none', stroke:'var(--brown)'});
-    add('circle', {cx:R.width*fx, cy:R.height*fy, r:1.6, fill:'var(--brown)'});
-    const t = add('text', {x:R.width*fx + rr + 6, y:R.height*fy + 4, 'font-family':'var(--latin)', 'font-style':'italic', 'font-size':11, fill:'var(--brown)'}); t.textContent = l;
-  });
-}
-
-// 像素散开：右下角的一片灰绿颗粒
-function dissolve(){
-  document.querySelectorAll('canvas.dissolve').forEach(c => c.remove());
-  const sec = document.getElementById('chinatsu');
-  const c = document.createElement('canvas'), w = sec.clientWidth < 900 ? Math.min(420, sec.clientWidth * 0.5) : sec.clientWidth * 0.24, h = sec.clientWidth < 900 ? 220 : 170, dpr = devicePixelRatio || 1;
-  c.className = 'dissolve'; c.width = w * dpr; c.height = h * dpr;
-  const narrow = sec.clientWidth < 900;
-  Object.assign(c.style, narrow ? {width:w + 'px', height:h + 'px', right:'0', top:'0', transform:'scaleY(-1)'}
-                                : {width:w + 'px', height:h + 'px', left:'42%', bottom:'0'});
-  const g = c.getContext('2d'); g.scale(dpr, dpr);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
-    const p = Math.pow(x / w, 1.6) * Math.pow(y / h, 1.3) * 1.25;
-    if (rnd() < p) { g.fillStyle = rnd() < 0.82 ? 'rgba(85,99,79,.85)' : 'rgba(122,93,74,.8)'; g.fillRect(x, y, rnd() < 0.15 ? 3 : 2, rnd() < 0.15 ? 3 : 2); }
+  function placeLens(px, py){
+    px = Math.max(0, Math.min(100, px)); py = Math.max(0, Math.min(100, py));
+    lens.style.left = px + '%'; lens.style.top = py + '%';
+    const W = fig.clientWidth, H = fig.clientHeight, L = lens.offsetWidth;
+    lens.style.backgroundSize = `${W*ZOOM}px ${H*ZOOM}px`;
+    lens.style.backgroundPosition = `${-(px/100*W*ZOOM - L/2)}px ${-(py/100*H*ZOOM - L/2)}px`;
+    lens.dataset.x = px; lens.dataset.y = py;
   }
-  sec.appendChild(c);
-}
+  function animateTo(px, py){
+    const sx = +lens.dataset.x, sy = +lens.dataset.y, t0 = performance.now();
+    lens.classList.add('drag');
+    (function step(t){
+      const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3);
+      placeLens(sx + (px - sx) * e, sy + (py - sy) * e);
+      if (k < 1) requestAnimationFrame(step); else lens.classList.remove('drag');
+    })(t0);
+  }
+  const spotEls = S.map((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'spot'; b.textContent = pad(i);
+    b.style.left = s.x + '%'; b.style.top = s.y + '%';
+    b.setAttribute('aria-label', s.t);
+    b.addEventListener('click', () => select(i));
+    fig.appendChild(b); return b;
+  });
+  function select(i, move = true){
+    spotEls.forEach((b, k) => b.classList.toggle('on', k === i));
+    sec.querySelector('.dno').textContent = pad(i);
+    sec.querySelector('.dtitle').textContent = S[i].t;
+    sec.querySelector('.dtext').textContent = S[i].d;
+    if (move) animateTo(S[i].x, S[i].y);
+  }
+  let dragging = false;
+  const ratio = fig.clientHeight / fig.clientWidth || 2.8;
+  lens.addEventListener('pointerdown', e => { dragging = true; lens.setPointerCapture(e.pointerId); lens.classList.add('drag'); });
+  lens.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const r = fig.getBoundingClientRect();
+    placeLens((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100);
+    const near = S.findIndex(s => Math.hypot(s.x - lens.dataset.x, (s.y - lens.dataset.y) * ratio) < 6);
+    if (near >= 0) select(near, false);
+  });
+  const stop = () => { dragging = false; lens.classList.remove('drag'); };
+  lens.addEventListener('pointerup', stop); lens.addEventListener('pointercancel', stop);
 
-function layout(){ drawDial(); dissolve(); placeLens(+lens.dataset.x || SPOTS[2].x, +lens.dataset.y || SPOTS[2].y); }
-if (art.complete) { layout(); select(2, false); } else art.addEventListener('load', () => { layout(); select(2, false); });
-addEventListener('resize', layout);
+  function drawDial(){
+    const R = sec.getBoundingClientRect(), F = fig.getBoundingClientRect();
+    const cx = F.left - R.left + F.width / 2, cy = F.top - R.top + F.height * 0.42;
+    const r = Math.min(F.height * 0.52, R.width * 0.46);
+    const narrow = R.width < 900;
+    svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+    svg.innerHTML = '';
+    const add = (tag, a) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); svg.appendChild(el); return el; };
+    const text = (x, y, str, a) => { const t = add('text', {x, y, 'font-family':'var(--latin)', fill:'var(--brown)', ...a}); t.textContent = str; return t; };
+    // 背景的十字辅助线
+    add('line', {x1:0, y1:cy + r*0.55, x2:R.width, y2:cy + r*0.55, stroke:'var(--line-l)'});
+    add('line', {x1:cx, y1:0, x2:cx, y2:R.height, stroke:'var(--line-l)', 'stroke-dasharray':'2 6'});
+    add('circle', {cx, cy, r, fill:'none', stroke:'var(--line)'});
+    add('circle', {cx, cy, r:r*1.04, fill:'none', stroke:'var(--line)', 'stroke-width':6, 'stroke-dasharray':`1 ${(2*Math.PI*r*1.04/120 - 1).toFixed(2)}`});
+    add('circle', {cx, cy, r:r*0.72, fill:'none', stroke:'var(--line-l)', 'stroke-dasharray':'2 5'});
+    if (cfg.motif === 'orbit') {
+      add('ellipse', {cx, cy:cy + r*0.15, rx:r*1.35, ry:r*0.38, fill:'none', stroke:'var(--green)', 'stroke-opacity':.55, 'stroke-dasharray':'1 4', transform:`rotate(-14 ${cx} ${cy})`});
+    } else {
+      // 棒球场的内野：本垒在下方，投手丘在中央
+      const dx = narrow ? -r*0.62 : r*0.6, hy = cy + r*0.62, d = r*0.2, my = hy - d;
+      const cx0 = cx; { const cx = cx0 + dx;
+      add('path', {d:`M${cx} ${hy} L${cx + d} ${my} L${cx} ${hy - 2*d} L${cx - d} ${my} Z`, fill:'none', stroke:'var(--green)', 'stroke-opacity':.6, 'stroke-dasharray':'1 4'});
+      [[cx, hy],[cx + d, my],[cx, hy - 2*d],[cx - d, my]].forEach(([x, y]) => add('rect', {x:x-4, y:y-4, width:8, height:8, fill:'none', stroke:'var(--green-d)', transform:`rotate(45 ${x} ${y})`}));
+      const py = hy - d * 0.72;
+      add('circle', {cx, cy:py, r:6, fill:'none', stroke:'var(--green-d)'});
+      add('line', {x1:cx + 14, y1:hy, x2:cx + 14, y2:py, stroke:'var(--green-d)', 'stroke-opacity':.7});
+      text(cx + 20, (hy + py) / 2 + 4, '18.44 m', {'font-style':'italic', 'font-size':12, fill:'var(--green-d)'});
+      }
+    }
+    (narrow ? cfg.labelsN : cfg.labels).forEach(([deg, a, b]) => {
+      const t = deg * Math.PI / 180, x = cx + Math.cos(t) * r * 1.1, y = cy + Math.sin(t) * r * 1.1;
+      const anchor = Math.cos(t) < 0 ? 'end' : 'start';
+      add('circle', {cx:cx + Math.cos(t)*r, cy:cy + Math.sin(t)*r, r:4.5, fill:'var(--green)'});
+      text(x, y, a, {'font-style':'italic', 'font-size':15, fill:'var(--ink)', 'text-anchor':anchor});
+      text(x, y + 15, b, {'font-size':10, 'letter-spacing':2, 'text-anchor':anchor});
+    });
+    const arcD = narrow ? cfg.arcN : cfg.arc;
+    if (arcD) {
+      const [a0, a1] = arcD.map(d => d * Math.PI / 180);
+      add('path', {d:`M${cx+Math.cos(a0)*r} ${cy+Math.sin(a0)*r} A${r} ${r} 0 0 1 ${cx+Math.cos(a1)*r} ${cy+Math.sin(a1)*r}`, fill:'none', stroke:'var(--green-d)', 'stroke-width':3});
+    }
+  }
+
+  function dissolve(){
+    sec.querySelectorAll('canvas.dissolve').forEach(c => c.remove());
+    const narrow = sec.clientWidth < 900;
+    const w = narrow ? sec.clientWidth * 0.4 : sec.clientWidth * 0.24, h = narrow ? 110 : 170, dpr = devicePixelRatio || 1;
+    const c = document.createElement('canvas');
+    c.className = 'dissolve'; c.width = w * dpr; c.height = h * dpr;
+    Object.assign(c.style, {width:w + 'px', height:h + 'px'},
+      narrow ? {right:'0', top:'0', transform:'scaleY(-1)'} : {bottom:'0', ...cfg.dissolve});
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    let seed = id.length * 7 + 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
+      const p = Math.pow(x / w, 1.6) * Math.pow(y / h, 1.3) * 1.25;
+      if (rnd() < p) { g.fillStyle = rnd() < 0.82 ? 'rgba(85,99,79,.85)' : 'rgba(122,93,74,.8)'; g.fillRect(x, y, rnd() < 0.15 ? 3 : 2, rnd() < 0.15 ? 3 : 2); }
+    }
+    sec.appendChild(c);
+  }
+
+  const first = S[cfg.first];
+  function layout(){ drawDial(); dissolve(); placeLens(lens.dataset.x ? +lens.dataset.x : first.x, lens.dataset.y ? +lens.dataset.y : first.y); }
+  const init = () => { layout(); select(cfg.first, false); };
+  if (art.complete) init(); else art.addEventListener('load', init);
+  addEventListener('resize', layout);
+}
+for (const id in CHARAS) setupChara(id, CHARAS[id]);
 </script>
 </body>
 </html>
